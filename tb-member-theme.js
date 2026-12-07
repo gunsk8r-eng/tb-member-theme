@@ -124,8 +124,23 @@
     var u = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>') + '")';
     css += '\nhtml[data-tbp] .iconify.' + k + '{-webkit-mask-image:' + u + '!important;mask-image:' + u + '!important}';
   }
-  css += '\nhtml[data-tbp] .action-menu-icon .iconify,html[data-tbp] .glass-icon-container .iconify.iconify{background:linear-gradient(180deg,#fff3c9,#f7e3a4 35%,#d9b56a 70%,#a8813a)!important}';
-  var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
+  css += '\nhtml[data-tbp] .action-menu-icon .iconify,html[data-tbp] .glass-icon-container .iconify{background:linear-gradient(180deg,#fff3c9,#f7e3a4 35%,#d9b56a 70%,#a8813a)!important}';
+  /* 3D emerald + gold picture icons (files next to this script) for the main menu items; they replace the mask of the same icon class */
+  var BASE = 'https://gunsk8r-eng.github.io/tb-member-theme/';
+  try { var cu = d.currentScript && d.currentScript.src; if (cu && /tb-member-theme\.js/.test(cu)) BASE = cu.replace(/[^\/]*$/, ''); } catch (e) {}
+  var PIC = {
+    'i-game-icons\\:cash': 'deposit', 'i-game-icons\\:receive-money': 'withdraw', 'i-game-icons\\:backward-time': 'history',
+    'i-game-icons\\:present': 'promo', 'i-game-icons\\:coins': 'cashback', 'i-lucide\\:ticket': 'ticket',
+    'i-game-icons\\:perspective-dice-six-faces-random': 'dice', 'i-lucide\\:crown': 'crown',
+    'i-game-icons\\:three-friends': 'friends', 'i-heroicons\\:user': 'profile'
+  };
+  var OV = window.__tbmtIcons || {};
+  for (var p in PIC) {
+    var src = OV[PIC[p]] || (BASE + 'ic-' + PIC[p] + '.webp');
+    css += '\nhtml[data-tbp] .action-menu-icon .iconify.' + p + ',html[data-tbp] .glass-icon-container .iconify.' + p + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + src + '") center/contain no-repeat!important}';
+  }
+  css += '\nhtml[data-tbp] .action-menu-icon .iconify[class*="i-game-icons"]{width:34px!important;height:34px!important}';
+  css += '\nhtml[data-tbp] .glass-icon-container .iconify{width:54px!important;height:54px!important}';  var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
   var mark = function () {
     var p = location.pathname.replace(/\/+$/, '');
