@@ -98,7 +98,13 @@
 'html[data-tbp] .back-icon-wrapper{background:rgba(217,181,106,.08)!important;border:1px solid var(--ln)!important;color:var(--g1)!important}',
 'html[data-tbp] .pill-handle{background:rgba(217,181,106,.4)!important}',
 'html[data-tbp] .bg-\\[\\#e0b762\\]{background:linear-gradient(180deg,#fbeab5,var(--g1) 30%,var(--g2) 68%,var(--g3))!important;color:#1d1403!important;border-radius:999px!important;box-shadow:0 14px 26px -12px rgba(217,181,106,.75),inset 0 1px 0 rgba(255,255,255,.7)!important}',
-'html[data-tbp] .bg-\\[\\#e0b762\\]:disabled{filter:saturate(.7) brightness(.9)}'
+'html[data-tbp] .bg-\\[\\#e0b762\\]:disabled{filter:saturate(.7) brightness(.9)}',
+/* cashback page + "more" (all menus) page */
+'html[data-tbp] .glass-container.glass-container{border:1px solid var(--ln)!important}',
+'html[data-tbp] .bg-\\[\\#212121\\]{background:linear-gradient(160deg,#0f3a29,#082016 55%,#06170f)!important;box-shadow:inset 0 0 0 1px rgba(217,181,106,.22)}',
+'html[data-tbp] .glass-icon-container{background:linear-gradient(180deg,rgba(20,72,51,.9),rgba(8,30,21,.9))!important;border:1px solid var(--ln)!important;backdrop-filter:none!important}',
+'html[data-tbp] .glass-icon-container .iconify{color:var(--g1)!important;background-color:var(--g1)!important}',
+'html[data-tbp] .glass-back-button{background:rgba(217,181,106,.08)!important;border:1px solid var(--ln)!important;color:var(--g1)!important}'
   ].join('\n');
   var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
