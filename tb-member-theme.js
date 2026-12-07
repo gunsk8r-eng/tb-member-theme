@@ -88,7 +88,17 @@
 'html[data-tbp] .game-category-item.active.active.active{background:linear-gradient(180deg,rgba(247,227,164,.2),rgba(217,181,106,.08))!important;border-color:var(--g2)!important;color:var(--g1)!important;box-shadow:0 0 16px rgba(217,181,106,.25)!important}',
 'html[data-tbp] .provider-card-new{background:linear-gradient(180deg,#0f3a29,#07190f)!important;border:1px solid rgba(217,181,106,.22)!important}',
 'html[data-tbp] .provider-card-new:hover{border-color:var(--g2)!important}',
-'html[data-tbp] .provider-name-text{color:#f1f7f3!important}'
+'html[data-tbp] .provider-name-text{color:#f1f7f3!important}',
+/* deposit / withdrawal / history pages: the app paints its accent classes (…[#e0b762]) green — bring them back to gold */
+'html[data-tbp] .card-liquid.card-liquid.card-liquid{border:1px solid var(--ln)!important}',
+'html[data-tbp] .text-\\[\\#e0b762\\]{color:var(--g2)!important}',
+'html[data-tbp] a.text-\\[\\#e0b762\\]:hover{color:var(--g1)!important}',
+'html[data-tbp] .border-\\[\\#e0b762\\]{border-color:var(--g2)!important}',
+'html[data-tbp] .rank-shortcut-arrow{color:var(--g2)!important;background-color:var(--g2)!important}',
+'html[data-tbp] .back-icon-wrapper{background:rgba(217,181,106,.08)!important;border:1px solid var(--ln)!important;color:var(--g1)!important}',
+'html[data-tbp] .pill-handle{background:rgba(217,181,106,.4)!important}',
+'html[data-tbp] .bg-\\[\\#e0b762\\]{background:linear-gradient(180deg,#fbeab5,var(--g1) 30%,var(--g2) 68%,var(--g3))!important;color:#1d1403!important;border-radius:999px!important;box-shadow:0 14px 26px -12px rgba(217,181,106,.75),inset 0 1px 0 rgba(255,255,255,.7)!important}',
+'html[data-tbp] .bg-\\[\\#e0b762\\]:disabled{filter:saturate(.7) brightness(.9)}'
   ].join('\n');
   var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
