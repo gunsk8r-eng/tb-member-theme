@@ -142,6 +142,22 @@
   /* home page: show the cover slide (carousel) first, above the credit card (visual order only, the page markup is untouched) */
   css += '\nhtml[data-tbp] .liquid-glass-bg:has(>.glass-carousel){display:flex!important;flex-direction:column!important}';
   css += '\nhtml[data-tbp] .liquid-glass-bg>.glass-carousel{order:-1!important;margin-top:16px!important;flex:none!important}';
+  /* promotion page: each promotion as one card (image on top, title, text, two buttons). Layout only - the list, texts, images and buttons still come from the back office */
+  var PI = 'html[data-tbp] .space-y-8>.space-y-3:has(>.promotion-image-frame)';
+  var PB = 'html[data-tbp] .promotion-image-frame~div>button.glass-button-primary.glass-button-primary.glass-button-primary.glass-button-primary';
+  css += '\n' + [
+    PI + '{position:relative;margin-top:22px!important;padding:0 0 16px!important;border-radius:22px!important;overflow:hidden!important;background:linear-gradient(180deg,rgba(13,58,40,.92),rgba(5,22,15,.96))!important;border:1px solid rgba(217,181,106,.5)!important;box-shadow:0 18px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)!important}',
+    PI + ':first-child{margin-top:0!important}',
+    PI + '>*{margin-top:0!important}',
+    'html[data-tbp] .promotion-image-frame{border-radius:0!important;border:0!important;box-shadow:none!important;overflow:hidden!important;border-bottom:1px solid rgba(217,181,106,.45)!important}',
+    'html[data-tbp] .promotion-image-frame .promotion-image{display:block!important;width:100%!important;border-radius:0!important}',
+    PI + '>h3{margin:16px 18px 0!important;font:400 21px/1.35 Chonburi,"Bai Jamjuree",serif!important;background:linear-gradient(180deg,#fff3c9,#f7e3a4 40%,#d9b56a)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}',
+    PI + '>p{margin:8px 18px 0!important;font-size:13.5px!important;line-height:1.6!important;color:#bcd3c7!important}',
+    PI + '>div.flex{margin:16px 18px 0!important;gap:12px!important}',
+    PB + '{height:48px!important;border-radius:999px!important;font-size:15px!important}',
+    PB + ':first-child{background:rgba(255,255,255,.04)!important;border:1.5px solid #d9b56a!important;color:#f7e3a4!important;box-shadow:none!important}',
+    PB + ':first-child *{color:#f7e3a4!important}'
+  ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
   for (var n in NAV) {
