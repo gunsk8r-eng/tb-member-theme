@@ -139,6 +139,12 @@
     var src = OV[PIC[p]] || (BASE + 'ic-' + PIC[p] + '.webp');
     css += '\nhtml[data-tbp] .action-menu-icon .iconify.' + p + ',html[data-tbp] .glass-icon-container .iconify.' + p + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + src + '") center/contain no-repeat!important}';
   }
+  /* bottom menu bar: the same picture icons */
+  var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
+  for (var n in NAV) {
+    var ns = OV[NAV[n]] || (BASE + 'ic-' + NAV[n] + '.webp');
+    css += '\nhtml[data-tbp] .nav-icon-wrapper .iconify.' + n + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + ns + '") center/contain no-repeat!important;width:30px!important;height:30px!important}';
+  }
   css += '\nhtml[data-tbp] .action-menu-icon .iconify[class*="i-game-icons"]{width:34px!important;height:34px!important}';
   css += '\nhtml[data-tbp] .glass-icon-container .iconify{width:54px!important;height:54px!important}';  var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
