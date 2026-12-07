@@ -158,6 +158,17 @@
     PB + ':first-child{background:rgba(255,255,255,.04)!important;border:1.5px solid #d9b56a!important;color:#f7e3a4!important;box-shadow:none!important}',
     PB + ':first-child *{color:#f7e3a4!important}'
   ].join('\n');
+  /* promotion page layout: two columns (short condition text hidden, buttons stacked) */
+  var PL = 'html[data-tbp] .space-y-8:has(>.space-y-3>.promotion-image-frame)';
+  css += '\n' + [
+    PL + '{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}',
+    PI + '{margin:0!important;padding-bottom:12px!important;border-radius:18px!important;min-width:0!important}',
+    PI + '>h3{margin:10px 12px 0!important;font-size:15px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;min-height:41px}',
+    PI + '>p{display:none!important}',
+    PI + '>div.flex{margin:10px 12px 0!important;flex-direction:column!important;gap:8px!important}',
+    PB + '{height:38px!important;min-height:38px!important;font-size:13px!important;flex:none!important;width:100%!important;padding:0 6px!important;white-space:nowrap!important}',
+    '@media (max-width:380px){' + PL + '{gap:10px!important}' + PI + '>h3{font-size:13px!important;-webkit-line-clamp:3;min-height:53px;margin:9px 10px 0!important}' + PI + '>div.flex{margin:9px 10px 0!important}' + PB + '{font-size:12px!important}}'
+  ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
   for (var n in NAV) {
