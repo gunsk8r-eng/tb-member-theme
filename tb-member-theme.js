@@ -100,19 +100,45 @@
   mark();
   ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); setTimeout(mark, 0); return r; }; });
   addEventListener('popstate', mark);
-  /* live chat widget (requested by the site owner): load it once, unless the page already has it */
+  /* live chat widget (requested by the site owner): load it once, unless the page already has it.
+     Chat-only mode: when this page is opened inside the main site's chat frame (iframe name "tbchat"),
+     hide the page, open the chat panel full-frame and tell the parent when it is closed / has unread replies.
+     That way the chat on tronbet123.com and on m.tronbet123.com is one and the same visitor. */
+  var CH = false; try { CH = window.name === 'tbchat' && window.parent !== window; } catch (e) {}
+  if (CH) {
+    H.setAttribute('data-tbchat', '1');
+    var cs = d.createElement('style');
+    cs.textContent = 'html[data-tbchat],html[data-tbchat] body{background:transparent!important;overflow:hidden!important}html[data-tbchat] body>*:not(#live-chat-widget){display:none!important}';
+    d.head.appendChild(cs);
+    window.__liveChatOpenRequested = true;
+  }
   var LC = 'https://tronbet123.livechat.cv/widget.js?version=v2';
   if (!d.querySelector('script[src*="tronbet123.livechat.cv/widget.js"]')) {
     var lc = d.createElement('script'); lc.src = LC; lc.defer = true; d.head.appendChild(lc);
   }
-  /* on narrow screens lift the chat button above the bottom menu bar (style inside the widget's shadow root) */
+  var say = function (o) { try { window.parent.postMessage(o, '*'); } catch (e) {} };
+  /* style inside the widget's shadow root: normal pages = lift the button above the bottom menu bar on narrow screens */
   var n = 0, tm = setInterval(function () {
     var w = d.getElementById('live-chat-widget'), s = w && w.shadowRoot;
     if (s && !s.getElementById('tbmt-lc')) {
       var st = d.createElement('style'); st.id = 'tbmt-lc';
-      st.textContent = '@media (max-width:860px){.lc-btn{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;right:12px!important;width:52px!important;height:52px!important}.lc-visitor-control{top:auto!important;left:auto!important;bottom:calc(154px + env(safe-area-inset-bottom,0px))!important;right:8px!important}}';
+      st.textContent = CH
+        ? '.lc-btn,.lc-visitor-control{display:none!important}.lc-panel{left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;box-shadow:none!important;animation:none!important}'
+        : '@media (max-width:860px){.lc-btn{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;right:12px!important;width:52px!important;height:52px!important}.lc-visitor-control{top:auto!important;left:auto!important;bottom:calc(154px + env(safe-area-inset-bottom,0px))!important;right:8px!important}}';
       s.appendChild(st);
+      if (CH) {
+        var cl = s.querySelector('.lc-close'), bd = s.querySelector('.lc-badge');
+        if (cl) cl.addEventListener('click', function () { say({ type: 'tb_chat_close' }); });
+        if (bd && window.MutationObserver) new MutationObserver(function () { say({ type: 'tb_chat_unread', n: parseInt(bd.textContent, 10) || 0 }); }).observe(bd, { childList: true, characterData: true, subtree: true });
+        if (window.LiveChat && window.LiveChat.open) window.LiveChat.open();
+        say({ type: 'tb_chat_ready' });
+      }
     }
     if ((s && s.getElementById('tbmt-lc')) || ++n > 60) clearInterval(tm);
-  }, 500);
+  }, CH ? 150 : 500);
+  if (CH) addEventListener('message', function (e) {
+    if (e.source !== window.parent || !e.data) return;
+    if (e.data.type === 'tb_chat_open' && window.LiveChat) window.LiveChat.open();
+    if (e.data.type === 'tb_chat_hide' && window.LiveChat) window.LiveChat.close();
+  });
 })();
