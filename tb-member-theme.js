@@ -34,7 +34,7 @@
 'html[data-tbp] .phone-input-wrapper{background:rgba(3,12,9,.78)!important;border:1px solid var(--ln)!important;border-radius:14px!important;height:54px;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s;overflow:hidden}',
 'html[data-tbp] .phone-input-wrapper:focus-within{border-color:var(--g1)!important;box-shadow:0 0 0 3px rgba(217,181,106,.18),inset 0 2px 8px rgba(0,0,0,.45)}',
 'html[data-tbp] .phone-prefix{background:rgba(217,181,106,.10)!important;border-right:1px solid var(--ln)!important;color:var(--g1)!important;height:100%}',
-'html[data-tbp] .phone-input{height:100%;font-size:15px!important;color:#fff!important}',
+'html[data-tbp] .phone-input{height:100%;font-size:16px!important;color:#fff!important}',
 'html[data-tbp] .phone-input::placeholder{color:rgba(233,247,239,.42)!important}',
 'html[data-tbp] form p.text-center{color:var(--g2)!important;font-weight:600;letter-spacing:.04em}',
 /* PIN boxes and other inputs in the form */
@@ -158,16 +158,17 @@
     PB + ':first-child{background:rgba(255,255,255,.04)!important;border:1.5px solid #d9b56a!important;color:#f7e3a4!important;box-shadow:none!important}',
     PB + ':first-child *{color:#f7e3a4!important}'
   ].join('\n');
-  /* promotion page layout: two columns (short condition text hidden, buttons stacked) */
-  var PL = 'html[data-tbp] .space-y-8:has(>.space-y-3>.promotion-image-frame)';
+  /* promotion page layout: picture left, text + buttons right (the two-column variant is kept in promo-layouts.js) */
+  var PF = 'html[data-tbp] .space-y-8>.space-y-3>.promotion-image-frame';
   css += '\n' + [
-    PL + '{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}',
-    PI + '{margin:0!important;padding-bottom:12px!important;border-radius:18px!important;min-width:0!important}',
-    PI + '>h3{margin:10px 12px 0!important;font-size:15px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;min-height:41px}',
-    PI + '>p{display:none!important}',
-    PI + '>div.flex{margin:10px 12px 0!important;flex-direction:column!important;gap:8px!important}',
-    PB + '{height:38px!important;min-height:38px!important;font-size:13px!important;flex:none!important;width:100%!important;padding:0 6px!important;white-space:nowrap!important}',
-    '@media (max-width:380px){' + PL + '{gap:10px!important}' + PI + '>h3{font-size:13px!important;-webkit-line-clamp:3;min-height:53px;margin:9px 10px 0!important}' + PI + '>div.flex{margin:9px 10px 0!important}' + PB + '{font-size:12px!important}}'
+    PI + '{display:grid!important;grid-template-columns:40% minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important;padding:0!important;margin-top:12px!important;border-radius:18px!important}',
+    PF + '{grid-row:1/4!important;grid-column:1!important;align-self:center!important;margin:10px 0 10px 10px!important;border:1px solid rgba(217,181,106,.45)!important;border-radius:12px!important;height:auto!important}',
+    PF + ' .promotion-image{height:auto!important}',
+    PI + '>h3{grid-column:2!important;margin:12px 14px 0!important;font-size:16px!important;line-height:1.35!important}',
+    PI + '>p{grid-column:2!important;margin:4px 14px 0!important;font-size:12.5px!important;line-height:1.5!important}',
+    PI + '>div.flex{grid-column:2!important;margin:10px 14px 12px!important;gap:8px!important;align-self:end!important}',
+    PB + '{height:36px!important;min-height:36px!important;font-size:12.5px!important;padding:0 6px!important;white-space:nowrap!important;min-width:0!important}',
+    '@media (max-width:440px){' + PI + '>h3{margin:10px 11px 0!important;font-size:14px!important}' + PI + '>p{display:none!important}' + PI + '>div.flex{margin:9px 11px 11px!important;flex-direction:column!important;gap:7px!important}' + PB + '{height:34px!important;min-height:34px!important;flex:none!important;width:100%!important;font-size:12px!important}}'
   ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
