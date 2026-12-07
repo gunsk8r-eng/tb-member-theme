@@ -1,0 +1,73 @@
+/* TRONBET123 member-site theme (m.tronbet123.com) : appearance only.
+   Loaded by the back office field "สคริปต์ Landing / Member" as one <script src="https://…/tb-member-theme.js" defer></script>.
+   It only adds a <style> and a page marker on <html>. It never reads or changes form values, tokens or requests. */
+(function () {
+  if (window.__tbmt) return; window.__tbmt = 1;
+  var d = document, H = d.documentElement;
+  var f = d.createElement('link'); f.rel = 'stylesheet';
+  f.href = 'https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Chonburi&family=Cinzel:wght@600&display=swap';
+  d.head.appendChild(f);
+  var css = [
+'html[data-tbp]{--g1:#f7e3a4;--g2:#d9b56a;--g3:#a8813a;--bg:#04110c;--pn:#0a2118;--ln:rgba(217,181,106,.34)}',
+'html[data-tbp] body{background:#04110c!important;font-family:"Bai Jamjuree",system-ui,sans-serif!important}',
+'html[data-tbp] #__nuxt *{font-family:inherit}',
+/* page background: deep green, gold glow, faint diamond lattice */
+'html[data-tbp] .layout-background{background:radial-gradient(900px 520px at 50% -8%,rgba(217,181,106,.20),transparent 62%),radial-gradient(700px 500px at 0% 100%,rgba(20,112,75,.35),transparent 65%),radial-gradient(700px 500px at 100% 100%,rgba(20,112,75,.35),transparent 65%),repeating-linear-gradient(45deg,rgba(217,181,106,.045) 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,rgba(217,181,106,.045) 0 1px,transparent 1px 34px),linear-gradient(180deg,#07241a,#04110c 55%,#030b08)!important}',
+/* the column becomes a framed panel */
+'html[data-tbp] .guest-content{position:relative}',
+'html[data-tbp] .guest-content>.liquid-glass-bg{background:linear-gradient(180deg,rgba(13,46,33,.92),rgba(6,22,16,.96) 46%,rgba(4,15,11,.98))!important;box-shadow:inset 0 0 0 1px var(--ln),0 40px 80px -40px #000;backdrop-filter:none!important}',
+'html[data-tbp] .guest-content>.liquid-glass-bg:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--g3) 18%,var(--g1) 50%,var(--g3) 82%,transparent);z-index:2}',
+'@media (min-width:640px){html[data-tbp] .guest-content{margin-top:28px;margin-bottom:118px}html[data-tbp] .guest-content>.liquid-glass-bg{border-radius:28px;overflow:hidden}}',
+/* language button */
+'html[data-tbp] .glass-language-selector{background:rgba(3,10,7,.6)!important;border:1px solid var(--ln)!important;border-radius:999px!important;backdrop-filter:none!important}',
+/* logo + heading */
+'html[data-tbp] .hero-image-container{margin-top:14px!important}',
+'html[data-tbp] .hero-image{filter:drop-shadow(0 0 22px rgba(46,211,154,.28))}',
+'html[data-tbp=login] h1.text-center,html[data-tbp=register] h1.text-center{position:relative;margin-top:-6px;padding-top:26px;font:400 34px/1.25 Chonburi,serif!important;letter-spacing:0;background:linear-gradient(180deg,#fff3c9,var(--g1) 38%,var(--g2) 70%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent!important}',
+'html[data-tbp=login] h1.text-center:before,html[data-tbp=register] h1.text-center:before{content:"MEMBER LOGIN";position:absolute;left:0;right:0;top:0;font:600 11px/1 Cinzel,serif;letter-spacing:.42em;color:var(--g2);-webkit-text-fill-color:var(--g2)}',
+'html[data-tbp=register] h1.text-center{padding-top:14px;font-size:clamp(20px,6.2vw,27px)!important;line-height:1.4!important}',
+'html[data-tbp=register] h1.text-center:before{content:none}',
+'html[data-tbp=register] .guest-content p.text-center.mb-1{display:table;margin:0 auto!important;padding:6px 16px;border-radius:999px;font:600 12px/1.2 "Bai Jamjuree",sans-serif;letter-spacing:.12em;color:var(--g1)!important;background:rgba(217,181,106,.10);box-shadow:inset 0 0 0 1px var(--ln)}',
+'html[data-tbp] .login-link{color:var(--g2)!important;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(217,181,106,.45)}',
+'html[data-tbp=login] h1.text-center:after,html[data-tbp=register] h1.text-center:after{content:"";display:block;width:120px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--g2),transparent)}',
+/* fields */
+'html[data-tbp] .phone-input-wrapper{background:rgba(3,12,9,.78)!important;border:1px solid var(--ln)!important;border-radius:14px!important;height:54px;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s;overflow:hidden}',
+'html[data-tbp] .phone-input-wrapper:focus-within{border-color:var(--g1)!important;box-shadow:0 0 0 3px rgba(217,181,106,.18),inset 0 2px 8px rgba(0,0,0,.45)}',
+'html[data-tbp] .phone-prefix{background:rgba(217,181,106,.10)!important;border-right:1px solid var(--ln)!important;color:var(--g1)!important;height:100%}',
+'html[data-tbp] .phone-input{height:100%;font-size:15px!important;color:#fff!important}',
+'html[data-tbp] .phone-input::placeholder{color:rgba(233,247,239,.42)!important}',
+'html[data-tbp] form p.text-center{color:var(--g2)!important;font-weight:600;letter-spacing:.04em}',
+/* PIN boxes and other inputs in the form */
+'html[data-tbp] form input:not(.phone-input):not(.autofill-password-field):not([type=checkbox]):not([type=radio]){background:rgba(3,12,9,.78)!important;border:1px solid var(--ln)!important;border-radius:14px!important;color:var(--g1)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}',
+'html[data-tbp] form input:not(.phone-input):not(.autofill-password-field):focus{border-color:var(--g1)!important;box-shadow:0 0 0 3px rgba(217,181,106,.2),inset 0 2px 8px rgba(0,0,0,.45)!important;outline:0!important}',
+/* buttons */
+'html[data-tbp] .glass-button-primary.glass-button-primary.glass-button-primary.glass-button-primary{opacity:1!important;position:relative;overflow:hidden;height:54px;border:0!important;border-radius:999px!important;background:linear-gradient(180deg,#fbeab5,var(--g1) 30%,var(--g2) 68%,var(--g3))!important;box-shadow:0 14px 26px -12px rgba(217,181,106,.75),inset 0 1px 0 rgba(255,255,255,.7)!important;color:#1d1403!important;transition:transform .2s,filter .2s}',
+'html[data-tbp] .glass-button-primary span{color:#1d1403!important;font-weight:700;font-size:16px;letter-spacing:.02em}',
+'html[data-tbp] .glass-button-primary:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:tbmtSheen 5.5s ease-in-out infinite}',
+'@keyframes tbmtSheen{0%,72%{left:-60%}100%{left:130%}}',
+'html[data-tbp] .glass-button-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}',
+'html[data-tbp] .glass-button-primary.glass-button-primary.glass-button-primary:disabled{filter:saturate(.7) brightness(.9)}',
+'html[data-tbp] .glass-button-secondary{height:54px;border-radius:999px!important;background:transparent!important;border:1.5px solid var(--g2)!important;color:var(--g1)!important;font-weight:700;font-size:16px;backdrop-filter:none!important;transition:background .2s}',
+'html[data-tbp] .glass-button-secondary:hover{background:rgba(217,181,106,.12)!important}',
+/* small print */
+'html[data-tbp] .guest-content .border-t{border-color:rgba(217,181,106,.18)!important}',
+/* bottom nav */
+'html[data-tbp] .glass-nav-container{background:linear-gradient(180deg,#0d3324,#06180f)!important;border-top:1px solid var(--ln)!important;box-shadow:0 -18px 30px -18px #000!important;backdrop-filter:none!important}',
+'html[data-tbp] .nav-icon-wrapper{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;color:#dfeee6!important}',
+'html[data-tbp] .nav-icon-wrapper .iconify{background-color:currentColor!important}',
+'html[data-tbp] .nav-icon-wrapper.active{background:linear-gradient(180deg,rgba(247,227,164,.22),rgba(217,181,106,.10))!important;border-color:var(--g2)!important;color:var(--g1)!important;box-shadow:0 0 16px rgba(217,181,106,.28)!important}',
+'html[data-tbp] .nav-label{color:#cfe2d8!important}',
+'html[data-tbp] .nav-label.active{color:var(--g1)!important}',
+'html[data-tbp] .center-game-button{background:linear-gradient(180deg,#123c2b,#06180f)!important;box-shadow:0 0 0 2px var(--g2),0 0 22px rgba(217,181,106,.45)!important}'
+  ].join('\n');
+  var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
+  /* page marker: the site is a single-page app, so follow route changes */
+  var mark = function () {
+    var p = location.pathname.replace(/\/+$/, '');
+    var v = /^\/login$/.test(p) ? 'login' : /^\/register/.test(p) ? 'register' : 'other';
+    if (H.getAttribute('data-tbp') !== v) H.setAttribute('data-tbp', v);
+  };
+  mark();
+  ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); setTimeout(mark, 0); return r; }; });
+  addEventListener('popstate', mark);
+})();
