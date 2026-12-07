@@ -100,4 +100,19 @@
   mark();
   ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); setTimeout(mark, 0); return r; }; });
   addEventListener('popstate', mark);
+  /* live chat widget (requested by the site owner): load it once, unless the page already has it */
+  var LC = 'https://tronbet123.livechat.cv/widget.js?version=v2';
+  if (!d.querySelector('script[src*="tronbet123.livechat.cv/widget.js"]')) {
+    var lc = d.createElement('script'); lc.src = LC; lc.defer = true; d.head.appendChild(lc);
+  }
+  /* on narrow screens lift the chat button above the bottom menu bar (style inside the widget's shadow root) */
+  var n = 0, tm = setInterval(function () {
+    var w = d.getElementById('live-chat-widget'), s = w && w.shadowRoot;
+    if (s && !s.getElementById('tbmt-lc')) {
+      var st = d.createElement('style'); st.id = 'tbmt-lc';
+      st.textContent = '@media (max-width:860px){.lc-btn{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;right:12px!important;width:52px!important;height:52px!important}.lc-visitor-control{top:auto!important;left:auto!important;bottom:calc(154px + env(safe-area-inset-bottom,0px))!important;right:8px!important}}';
+      s.appendChild(st);
+    }
+    if ((s && s.getElementById('tbmt-lc')) || ++n > 60) clearInterval(tm);
+  }, 500);
 })();
