@@ -106,6 +106,25 @@
 'html[data-tbp] .glass-icon-container .iconify{color:var(--g1)!important;background-color:var(--g1)!important}',
 'html[data-tbp] .glass-back-button{background:rgba(217,181,106,.08)!important;border:1px solid var(--ln)!important;color:var(--g1)!important}'
   ].join('\n');
+  /* menu icons: the app draws them as CSS masks — swap the heavy solid set for one thin-line set, filled with a gold gradient */
+  var IC = {
+    'i-game-icons\\:cash': '<path d="M3.5 7.5h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 7.5v-.7a2 2 0 0 1 1.6-2l10-2A1.6 1.6 0 0 1 17 4.4v3.1"/><path d="M20.5 12h-3.2a1.75 1.75 0 0 0 0 3.5h3.2"/>',
+    'i-game-icons\\:receive-money': '<rect x="2.5" y="9" width="19" height="10.5" rx="2"/><circle cx="12" cy="14.25" r="2.4"/><path d="M6 12v.01M18 16.5v.01"/><path d="M12 6.5v-4M10 4.4l2-2 2 2"/>',
+    'i-game-icons\\:backward-time': '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v3.6h3.6"/><path d="M12 7.5V12l3 1.8"/>',
+    'i-game-icons\\:present': '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M12 8v12"/><path d="M12 8C10.8 4.8 9 3.5 7.6 3.5a2.1 2.1 0 0 0 0 4.2c1.3 0 2.9.3 4.4.3Zm0 0c1.2-3.2 3-4.5 4.4-4.5a2.1 2.1 0 0 1 0 4.2c-1.3 0-2.9.3-4.4.3Z"/>',
+    'i-game-icons\\:coins': '<path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9"/><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9"/><path d="M18.3 2.8v3.5h-3.5"/><path d="M5.7 21.2v-3.5h3.5"/><circle cx="12" cy="12" r="3.3"/><path d="M12 10.7v2.6"/>',
+    'i-lucide\\:ticket': '<path d="M3.5 9V7.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V9a3 3 0 0 0 0 6v1.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V15a3 3 0 0 0 0-6Z"/><path d="M14.5 5.5v2M14.5 11v2M14.5 16.5v2"/>',
+    'i-game-icons\\:perspective-dice-six-faces-random': '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path stroke-width="2.3" d="M8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01"/>',
+    'i-lucide\\:crown': '<path d="M3.5 8.5 7 16.5h10l3.5-8-4.8 3.4L12 5.5l-3.7 6.4z"/><path d="M6.5 19.5h11"/>',
+    'i-game-icons\\:three-friends': '<circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><path d="M15.5 5a3.2 3.2 0 0 1 0 6.1"/><path d="M17.8 14.2a6.2 6.2 0 0 1 3.4 5.3"/>',
+    'i-heroicons\\:user': '<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>',
+    'i-game-icons\\:return-arrow': '<path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/>'
+  };
+  for (var k in IC) {
+    var u = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>') + '")';
+    css += '\nhtml[data-tbp] .iconify.' + k + '{-webkit-mask-image:' + u + '!important;mask-image:' + u + '!important}';
+  }
+  css += '\nhtml[data-tbp] .action-menu-icon .iconify,html[data-tbp] .glass-icon-container .iconify.iconify{background:linear-gradient(180deg,#fff3c9,#f7e3a4 35%,#d9b56a 70%,#a8813a)!important}';
   var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
   var mark = function () {
