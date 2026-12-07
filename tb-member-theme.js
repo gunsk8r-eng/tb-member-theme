@@ -139,6 +139,9 @@
     var src = OV[PIC[p]] || (BASE + 'ic-' + PIC[p] + '.webp');
     css += '\nhtml[data-tbp] .action-menu-icon .iconify.' + p + ',html[data-tbp] .glass-icon-container .iconify.' + p + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + src + '") center/contain no-repeat!important}';
   }
+  /* home page: show the cover slide (carousel) first, above the credit card (visual order only, the page markup is untouched) */
+  css += '\nhtml[data-tbp] .liquid-glass-bg:has(>.glass-carousel){display:flex!important;flex-direction:column!important}';
+  css += '\nhtml[data-tbp] .liquid-glass-bg>.glass-carousel{order:-1!important;margin-top:16px!important;flex:none!important}';
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
   for (var n in NAV) {
