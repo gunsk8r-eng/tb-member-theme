@@ -58,7 +58,37 @@
 'html[data-tbp] .nav-icon-wrapper.active{background:linear-gradient(180deg,rgba(247,227,164,.22),rgba(217,181,106,.10))!important;border-color:var(--g2)!important;color:var(--g1)!important;box-shadow:0 0 16px rgba(217,181,106,.28)!important}',
 'html[data-tbp] .nav-label{color:#cfe2d8!important}',
 'html[data-tbp] .nav-label.active{color:var(--g1)!important}',
-'html[data-tbp] .center-game-button{background:linear-gradient(180deg,#123c2b,#06180f)!important;box-shadow:0 0 0 2px var(--g2),0 0 22px rgba(217,181,106,.45)!important}'
+'html[data-tbp] .center-game-button{background:linear-gradient(180deg,#123c2b,#06180f)!important;box-shadow:0 0 0 2px var(--g2),0 0 22px rgba(217,181,106,.45)!important}',
+'html[data-tbp] .center-game-button.center-game-button.center-game-button{border:2px solid var(--g2)!important}',
+'html[data-tbp] .button-glow{background:radial-gradient(circle,rgba(217,181,106,.35),transparent 65%)!important}',
+/* ===== pages after login ===== */
+/* top bars */
+'html[data-tbp] .glass-header-container,html[data-tbp] .glass-top-header{background:linear-gradient(180deg,#0d3324,#06180f)!important;border:1px solid var(--ln)!important;box-shadow:0 14px 30px -18px #000!important;backdrop-filter:none!important}',
+'html[data-tbp] .header-icon-wrapper{background:rgba(217,181,106,.08)!important;border:1px solid var(--ln)!important;color:var(--g1)!important}',
+/* main panel */
+'html[data-tbp] .content-wrapper:not(.guest-content)>.liquid-glass-bg{background:linear-gradient(180deg,rgba(13,46,33,.92),rgba(6,22,16,.96) 46%,rgba(4,15,11,.98))!important;box-shadow:inset 0 0 0 1px var(--ln),0 40px 80px -40px #000;backdrop-filter:none!important}',
+/* credit card */
+'html[data-tbp] .credit-card-body,html[data-tbp] .card-liquid{background:linear-gradient(160deg,#0f3a29,#082016 55%,#06170f)!important;border:1px solid var(--ln)!important;box-shadow:inset 0 1px 0 rgba(247,227,164,.12);backdrop-filter:none!important}',
+'html[data-tbp] .credit-label,html[data-tbp] .credit-username{color:var(--g2)!important}',
+'html[data-tbp] .credit-amount{color:#fff!important}',
+'html[data-tbp] .membership-strip{border-color:rgba(217,181,106,.2)!important}',
+'html[data-tbp] .membership-emblem-glow{background:rgba(217,181,106,.3)!important}',
+'html[data-tbp] .membership-next{color:var(--g2)!important}',
+'html[data-tbp] .membership-progress{background:rgba(0,0,0,.5)!important}',
+'html[data-tbp] .membership-progress-fill{background:linear-gradient(90deg,var(--g3),var(--g1))!important}',
+'html[data-tbp] .credit-card-footer{background:linear-gradient(180deg,#f7e3a4,#d9b56a 60%,#b8924a)!important}',
+'html[data-tbp] .credit-card-footer,html[data-tbp] .credit-card-footer *{color:#1d1403!important}',
+/* shortcut icons + status bar */
+'html[data-tbp] .action-menu-icon{background:linear-gradient(180deg,rgba(20,72,51,.9),rgba(8,30,21,.9))!important;border:1px solid var(--ln)!important;color:var(--g1)!important}',
+'html[data-tbp] .action-menu-label{color:#e3efe8!important}',
+'html[data-tbp] .glass-status-banner{background:linear-gradient(180deg,#0f3a29,#08200f)!important;border:1px solid var(--ln)!important;backdrop-filter:none!important}',
+/* games page */
+'html[data-tbp] .glass-sidebar,html[data-tbp] .glass-content{background:rgba(4,15,11,.72)!important;border-color:var(--ln)!important;backdrop-filter:none!important}',
+'html[data-tbp] .game-category-item{background:linear-gradient(180deg,rgba(20,72,51,.55),rgba(8,30,21,.7))!important;border:1px solid rgba(217,181,106,.16)!important;color:#dfeee6!important}',
+'html[data-tbp] .game-category-item.active.active.active{background:linear-gradient(180deg,rgba(247,227,164,.2),rgba(217,181,106,.08))!important;border-color:var(--g2)!important;color:var(--g1)!important;box-shadow:0 0 16px rgba(217,181,106,.25)!important}',
+'html[data-tbp] .provider-card-new{background:linear-gradient(180deg,#0f3a29,#07190f)!important;border:1px solid rgba(217,181,106,.22)!important}',
+'html[data-tbp] .provider-card-new:hover{border-color:var(--g2)!important}',
+'html[data-tbp] .provider-name-text{color:#f1f7f3!important}'
   ].join('\n');
   var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
