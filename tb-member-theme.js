@@ -195,6 +195,33 @@
     PH + ' .text-center.py-12 p{color:#e6f1ea!important;font-size:16px!important}',
     PH + ' .md\\:hidden.space-y-4>*{border-radius:16px!important;border:1px solid rgba(217,181,106,.4)!important;background:linear-gradient(180deg,rgba(13,58,40,.9),rgba(5,22,15,.95))!important}'
   ].join('\n');
+  /* promotion page for visitors who are not logged in (section.public-promotions): same two-column cards.
+     The short condition text is hidden; "more conditions" is a <details> — when open, that card spans both columns. */
+  var GP = 'html[data-tbp] section.public-promotions', GA = GP + ' article';
+  css += '\n' + [
+    GP + '{background:linear-gradient(180deg,rgba(13,46,33,.92),rgba(6,22,16,.96) 46%,rgba(4,15,11,.98))!important;box-shadow:inset 0 0 0 1px var(--ln)!important}',
+    GP + '>header>div{background:rgba(217,181,106,.1)!important;border:1px solid var(--ln)!important;color:#f7e3a4!important}',
+    GP + '>header .iconify{color:#f7e3a4!important;background-color:#f7e3a4!important}',
+    GP + ' h1{' + GT + '}',
+    GP + '>.space-y-6{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}',
+    GP + '>.space-y-6>*{margin-top:0!important}',
+    GA + '{display:flex!important;flex-direction:column!important;min-width:0!important;border-radius:18px!important;border:1px solid rgba(217,181,106,.5)!important;background:linear-gradient(180deg,rgba(13,58,40,.92),rgba(5,22,15,.96))!important;box-shadow:0 18px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)!important}',
+    GA + ':has(details[open]){grid-column:1/-1!important}',
+    GA + '>img{flex:none!important;border-bottom:1px solid rgba(217,181,106,.45)!important}',
+    GA + '>div{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;gap:8px!important;padding:10px 12px 12px!important}',
+    GA + '>div>*{margin-top:0!important;margin-bottom:0!important}',
+    GA + ' h2{font:400 15px/1.4 Chonburi,"Bai Jamjuree",serif!important;font-size:clamp(12.5px,3.7vw,15px)!important;text-align:center!important;background:linear-gradient(180deg,#fff3c9,#f7e3a4 40%,#d9b56a)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}',
+    GA + ' h2 .tbw{display:inline-block!important;max-width:100%!important;background:inherit!important;-webkit-background-clip:text!important;background-clip:text!important}',
+    GA + ':has(details[open]) h2{font-size:clamp(16px,4.6vw,20px)!important}',
+    GA + ' p.line-clamp-2{display:none!important}',
+    GA + ' details{margin-top:auto!important;padding-top:2px!important;border-top:0!important}',
+    GA + ' summary{display:flex!important;align-items:center!important;justify-content:center!important;height:38px!important;border-radius:999px!important;border:1.5px solid #d9b56a!important;background:rgba(255,255,255,.04)!important;color:#f7e3a4!important;font-size:13px!important;font-weight:600!important;list-style:none!important;white-space:nowrap!important}',
+    GA + ' summary::-webkit-details-marker{display:none!important}',
+    GA + ' details>p{margin-top:10px!important;padding:14px 14px 16px!important;border-radius:14px!important;background:rgba(3,12,9,.55)!important;border:1px solid rgba(217,181,106,.3)!important;font-size:clamp(13px,3.7vw,14.5px)!important;line-height:1.85!important;color:#e6f1ea!important;text-align:left!important;overflow-wrap:anywhere!important}',
+    GA + ' a.glass-button-primary.glass-button-primary.glass-button-primary.glass-button-primary{height:38px!important;min-height:38px!important;border-radius:999px!important;font-size:13px!important;padding:0 8px!important;white-space:nowrap!important}',
+    '@media (max-width:520px){' + GP + '{padding-left:11px!important;padding-right:11px!important}' + GP + '>.space-y-6{gap:8px!important}' + GA + '{border-radius:16px!important}}',
+    '@media (max-width:380px){' + GA + '>div{padding:9px 9px 11px!important}' + GA + ' summary,' + GA + ' a.glass-button-primary.glass-button-primary.glass-button-primary.glass-button-primary{font-size:12px!important}}'
+  ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
   for (var n in NAV) {
@@ -218,7 +245,7 @@
      Wrap each space-separated phrase in a span that stays in one piece (a number stays with the word before it).
      Presentation only: the text itself is not changed. */
   var wrapNames = function () {
-    var hs = d.querySelectorAll('.promotion-image-frame~h3,html[data-tbv=pcond] .liquid-glass-bg .space-y-2>.mt-6>h2');
+    var hs = d.querySelectorAll('.promotion-image-frame~h3,html[data-tbv=pcond] .liquid-glass-bg .space-y-2>.mt-6>h2,section.public-promotions article h2');
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i];
       if (h.querySelector('.tbw') || h.children.length) continue;
