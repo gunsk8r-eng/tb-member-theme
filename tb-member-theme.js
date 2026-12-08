@@ -175,6 +175,26 @@
     '@media (max-width:520px){' + PL + '{margin-left:-22px!important;margin-right:-22px!important;gap:8px!important}' + PI + '{border-radius:16px!important}}',
     '@media (max-width:380px){' + PI + '>h3{margin:9px 8px 0!important}' + PI + '>div.flex{margin:auto 10px 0!important;padding-top:9px!important}' + PB + '{font-size:12px!important}}'
   ].join('\n');
+  /* promotion condition page (/promotion/condition/<id>) and promotion history page (/promotion/history) */
+  var GT = 'font:400 22px/1.4 Chonburi,"Bai Jamjuree",serif!important;background:linear-gradient(180deg,#fff3c9,#f7e3a4 40%,#d9b56a)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important';
+  var PC = 'html[data-tbv=pcond] .liquid-glass-bg .space-y-2>.mt-6', PH = 'html[data-tbv=phist] .liquid-glass-bg';
+  css += '\n' + [
+    PC + '>div:has(>img){border-radius:18px!important;border:1px solid rgba(217,181,106,.55)!important;box-shadow:0 20px 36px -20px rgba(0,0,0,.95),0 0 24px -8px rgba(217,181,106,.3)!important}',
+    PC + '>h2{margin-top:18px!important;' + GT + ';font-size:clamp(18px,5.4vw,22px)!important}',
+    PC + '>h2 .tbw{display:inline-block!important;max-width:100%!important;background:inherit!important;-webkit-background-clip:text!important;background-clip:text!important}',
+    PC + '>h2+div{display:inline-flex!important;margin-top:10px!important;padding:5px 12px!important;border-radius:999px!important;border:1px solid rgba(217,181,106,.42)!important;background:rgba(217,181,106,.08)!important}',
+    PC + '>h2+div span:not(.iconify){color:#f7e3a4!important;font-size:12.5px!important}',
+    PC + '>h2+div .iconify{color:#f7e3a4!important;background-color:#f7e3a4!important}',
+    PC + ' p.whitespace-pre-line{padding:16px 16px 18px!important;border-radius:16px!important;background:rgba(3,12,9,.55)!important;border:1px solid rgba(217,181,106,.3)!important;font-size:clamp(13.5px,3.8vw,14.5px)!important;line-height:1.85!important;color:#e6f1ea!important;overflow-wrap:anywhere!important}',
+    PC + ' h3{font:400 17px/1.4 Chonburi,"Bai Jamjuree",serif!important;color:#f7e3a4!important;margin-bottom:12px!important}',
+    PC + '>.flex.justify-center>button.glass-button-primary.glass-button-primary.glass-button-primary.glass-button-primary{max-width:none!important;width:100%!important;height:50px!important;border-radius:999px!important;font-size:16px!important}',
+    PH + ' h2{' + GT + '}',
+    PH + ' h2~p,' + PH + ' div:has(>h2)+p{color:#bcd3c7!important}',
+    PH + ' .text-center.py-12{margin-top:6px!important;border-radius:18px!important;border:1px dashed rgba(217,181,106,.4)!important;background:rgba(3,12,9,.45)!important}',
+    PH + ' .text-center.py-12 .iconify{color:#d9b56a!important;background-color:#d9b56a!important}',
+    PH + ' .text-center.py-12 p{color:#e6f1ea!important;font-size:16px!important}',
+    PH + ' .md\\:hidden.space-y-4>*{border-radius:16px!important;border:1px solid rgba(217,181,106,.4)!important;background:linear-gradient(180deg,rgba(13,58,40,.9),rgba(5,22,15,.95))!important}'
+  ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
   for (var n in NAV) {
@@ -188,6 +208,8 @@
     var p = location.pathname.replace(/\/+$/, '');
     var v = /^\/login$/.test(p) ? 'login' : /^\/register/.test(p) ? 'register' : 'other';
     if (H.getAttribute('data-tbp') !== v) H.setAttribute('data-tbp', v);
+    var sv = /^\/promotion\/condition\//.test(p) ? 'pcond' : /^\/promotion\/history$/.test(p) ? 'phist' : '';
+    if ((H.getAttribute('data-tbv') || '') !== sv) H.setAttribute('data-tbv', sv);
   };
   mark();
   ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); setTimeout(mark, 0); return r; }; });
@@ -196,7 +218,7 @@
      Wrap each space-separated phrase in a span that stays in one piece (a number stays with the word before it).
      Presentation only: the text itself is not changed. */
   var wrapNames = function () {
-    var hs = d.querySelectorAll('.promotion-image-frame~h3');
+    var hs = d.querySelectorAll('.promotion-image-frame~h3,html[data-tbv=pcond] .liquid-glass-bg .space-y-2>.mt-6>h2');
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i];
       if (h.querySelector('.tbw') || h.children.length) continue;
