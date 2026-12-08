@@ -163,12 +163,15 @@
   var PL = 'html[data-tbp] .space-y-8:has(>.space-y-3>.promotion-image-frame)';
   css += '\n' + [
     PL + '{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}',
-    PI + '{margin:0!important;padding-bottom:12px!important;border-radius:18px!important;min-width:0!important}',
-    PI + '>h3{margin:10px 12px 0!important;font-size:15px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;min-height:41px}',
+    PI + '{display:flex!important;flex-direction:column!important;margin:0!important;padding-bottom:12px!important;border-radius:18px!important;min-width:0!important}',
+    PI + '>.promotion-image-frame{flex:none!important}',
+    /* the whole name is always shown; it wraps only between the phrases the script below marks (.tbw) */
+    PI + '>h3{display:block!important;margin:10px 12px 0!important;font-size:clamp(12.5px,3.7vw,15px)!important;line-height:1.4!important;overflow:visible!important;-webkit-line-clamp:unset!important;text-align:center!important}',
+    PI + '>h3 .tbw{display:inline-block!important;max-width:100%!important;background:inherit!important;-webkit-background-clip:text!important;background-clip:text!important}',
     PI + '>p{display:none!important}',
-    PI + '>div.flex{margin:10px 12px 0!important;flex-direction:column!important;gap:8px!important}',
+    PI + '>div.flex{margin:auto 12px 0!important;padding-top:10px!important;flex-direction:column!important;gap:8px!important}',
     PB + '{height:38px!important;min-height:38px!important;font-size:13px!important;flex:none!important;width:100%!important;padding:0 6px!important;white-space:nowrap!important}',
-    '@media (max-width:380px){' + PL + '{gap:10px!important}' + PI + '>h3{font-size:13px!important;-webkit-line-clamp:3;min-height:53px;margin:9px 10px 0!important}' + PI + '>div.flex{margin:9px 10px 0!important}' + PB + '{font-size:12px!important}}'
+    '@media (max-width:380px){' + PL + '{gap:10px!important}' + PI + '>h3{margin:9px 8px 0!important}' + PI + '>div.flex{margin:auto 10px 0!important;padding-top:9px!important}' + PB + '{font-size:12px!important}}'
   ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
@@ -187,6 +190,31 @@
   mark();
   ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); setTimeout(mark, 0); return r; }; });
   addEventListener('popstate', mark);
+  /* promotion names: Thai text may be broken in the middle of a phrase ("วันละ / ครั้ง"), and CSS cannot stop that.
+     Wrap each space-separated phrase in a span that stays in one piece (a number stays with the word before it).
+     Presentation only: the text itself is not changed. */
+  var wrapNames = function () {
+    var hs = d.querySelectorAll('.promotion-image-frame~h3');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i];
+      if (h.querySelector('.tbw') || h.children.length) continue;
+      var t = (h.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      var w = t.split(' '), g = [];
+      for (var j = 0; j < w.length; j++) {
+        if (g.length && /^[\d(]*\d[\d,.]*%?\)?$/.test(w[j])) g[g.length - 1] += ' ' + w[j]; else g.push(w[j]);
+      }
+      h.textContent = '';
+      for (var k = 0; k < g.length; k++) {
+        var sp = d.createElement('span'); sp.className = 'tbw'; sp.textContent = g[k];
+        h.appendChild(sp);
+        if (k < g.length - 1) h.appendChild(d.createTextNode(' '));
+      }
+    }
+  };
+  var wnT = 0, wnQ = function () { if (wnT) return; wnT = setTimeout(function () { wnT = 0; try { wrapNames(); } catch (e) {} }, 120); };
+  try { new MutationObserver(wnQ).observe(d.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  wnQ();
   /* live chat widget (requested by the site owner): load it once, unless the page already has it.
      Chat-only mode: when this page is opened inside the main site's chat frame (iframe name "tbchat"),
      hide the page, open the chat panel full-frame and tell the parent when it is closed / has unread replies.
