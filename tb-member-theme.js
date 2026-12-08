@@ -171,7 +171,9 @@
     PI + '>p{display:none!important}',
     PI + '>div.flex{margin:auto 12px 0!important;padding-top:10px!important;flex-direction:column!important;gap:8px!important}',
     PB + '{height:38px!important;min-height:38px!important;font-size:13px!important;flex:none!important;width:100%!important;padding:0 6px!important;white-space:nowrap!important}',
-    '@media (max-width:380px){' + PL + '{gap:10px!important}' + PI + '>h3{margin:9px 8px 0!important}' + PI + '>div.flex{margin:auto 10px 0!important;padding-top:9px!important}' + PB + '{font-size:12px!important}}'
+    /* phones: the grid reaches into the page's side padding (2 x 16px) so the two pictures get bigger */
+    '@media (max-width:520px){' + PL + '{margin-left:-22px!important;margin-right:-22px!important;gap:8px!important}' + PI + '{border-radius:16px!important}}',
+    '@media (max-width:380px){' + PI + '>h3{margin:9px 8px 0!important}' + PI + '>div.flex{margin:auto 10px 0!important;padding-top:9px!important}' + PB + '{font-size:12px!important}}'
   ].join('\n');
   /* bottom menu bar: the same picture icons */
   var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
