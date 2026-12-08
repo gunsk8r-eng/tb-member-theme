@@ -229,7 +229,57 @@
     css += '\nhtml[data-tbp] .nav-icon-wrapper .iconify.' + n + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + ns + '") center/contain no-repeat!important;width:30px!important;height:30px!important}';
   }
   css += '\nhtml[data-tbp] .action-menu-icon .iconify[class*="i-game-icons"]{width:34px!important;height:34px!important}';
-  css += '\nhtml[data-tbp] .glass-icon-container .iconify{width:54px!important;height:54px!important}';  var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
+  css += '\nhtml[data-tbp] .glass-icon-container .iconify{width:54px!important;height:54px!important}';
+  /* pages that still had the system's green / grey accents: redeem code, mini games, member rank, refer a friend, profile */
+  var X = 'html[data-tbp] ', GB = 'linear-gradient(180deg,rgba(15,42,31,.94),rgba(7,21,15,.94))', GD = 'linear-gradient(180deg,#f7e3a4,#d9b56a 55%,#b08a3f)';
+  css += '\n' + [
+    X + '.redeem-box{background:' + GB + '!important;border:1px solid rgba(217,181,106,.4)!important;border-radius:18px!important}',
+    X + '.redeem-input-wrap{border-color:rgba(217,181,106,.4)!important;background:rgba(3,12,9,.78)!important}',
+    X + '.redeem-input{font-size:16px!important}',
+    X + '.redeem-submit.redeem-submit.redeem-submit{background:' + GD + '!important;color:#1c1405!important;border:0!important;border-radius:999px!important;font-weight:700!important}',
+    X + '.redeem-submit .iconify{color:#1c1405!important}',
+    X + '.text-\\[\\#8cff00\\]{color:#f7e3a4!important}',
+    X + '.game-link{border-color:rgba(217,181,106,.32)!important;background:' + GB + '!important}',
+    X + '.game-icon{background:rgba(217,181,106,.12)!important;border-color:rgba(217,181,106,.45)!important;color:#f7e3a4!important}',
+    X + '.ranking-page{background-image:none!important}',
+    X + '.rank-hero{border-color:rgba(217,181,106,.45)!important;background:' + GB + '!important}',
+    X + '.rank-hero-shine{background-image:radial-gradient(circle at 50% 0,rgba(217,181,106,.22),transparent 60%)!important}',
+    X + '.rank-orbit{border-color:rgba(217,181,106,.3)!important}',
+    X + '.rank-kicker{background:rgba(217,181,106,.1)!important;border-color:rgba(217,181,106,.45)!important;color:#f7e3a4!important}',
+    X + '.ranking-page .iconify:not(.lock-icon){color:#d9b56a!important}',
+    X + '.rank-badge-glow{background:rgba(217,181,106,.3)!important;box-shadow:0 0 34px rgba(217,181,106,.4)!important}',
+    X + '.next-rank{color:#f7e3a4!important}',
+    X + '.exp-icon{background-image:linear-gradient(160deg,#fff3c9,#d9b56a)!important;box-shadow:0 0 18px rgba(217,181,106,.35)!important}',
+    X + '.ranking-page .exp-icon .iconify,' + X + '.ranking-page .exp-cta .iconify,' + X + '.ranking-page .current-check .iconify{color:#1c1405!important}',
+    X + '.exp-cta{background:' + GD + '!important;color:#1c1405!important}',
+    X + '.battle-pass{border-color:rgba(217,181,106,.4)!important;background-image:' + GB + '!important}',
+    X + '.rank-count{background:rgba(217,181,106,.1)!important;color:#f7e3a4!important;border-color:rgba(217,181,106,.45)!important}',
+    X + '.journey-item--current{border-color:rgba(217,181,106,.6)!important;background-image:linear-gradient(180deg,rgba(217,181,106,.14),rgba(217,181,106,.04))!important;box-shadow:0 0 18px -4px rgba(217,181,106,.4)!important}',
+    X + '.current-check{background:#d9b56a!important}',
+    X + '.avatar-ring{background-image:linear-gradient(160deg,#fff3c9,#d9b56a 60%,#9a7a3c)!important;box-shadow:0 0 20px rgba(217,181,106,.35)!important}',
+    X + '.verified-badge{background-image:' + GD + '!important}',
+    X + '.phone-badge{border-color:rgba(217,181,106,.45)!important;background-image:none!important;background-color:rgba(217,181,106,.1)!important}',
+    X + '.phone-badge,' + X + '.phone-badge *{color:#f7e3a4!important}',
+    X + '.glass-profile-card{background:' + GB + '!important;border:1px solid rgba(217,181,106,.4)!important}',
+    X + '.rank-exp-meta strong,' + X + '.rank-benefit-chip strong{color:#f7e3a4!important}',
+    X + '.bg-\\[\\#1a1a1a\\]{background:rgba(3,12,9,.78)!important;border-color:rgba(217,181,106,.34)!important}',
+    /* official-channel strip (login / register / home) and the note under the promotion list — inserted by ensureExtras() below */
+    '.tbmt-trust{flex:none;margin:22px 16px 10px;padding:16px 14px;border:1px solid rgba(217,181,106,.35);border-radius:18px;background:rgba(3,12,9,.6);text-align:center;font-family:"Bai Jamjuree",system-ui,sans-serif;color:#c9d6cf;font-size:13px;line-height:1.55}',
+    '.tbmt-nw{display:inline-block;white-space:nowrap}',
+    '.tbmt-trust .tbmt-age{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;color:#e3ece6}',
+    '.tbmt-trust .tbmt-18{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #e0685c;color:#ffb1a8;font-weight:700;font-size:12px}',
+    '.tbmt-trust .tbmt-ot{margin:14px 0 8px;font:400 15px/1.3 Chonburi,"Bai Jamjuree",serif;color:#f7e3a4}',
+    '.tbmt-trust .tbmt-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}',
+    '.tbmt-trust .tbmt-ch a{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(217,181,106,.45);background:rgba(217,181,106,.08);color:#f7e3a4;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}',
+    '.tbmt-trust .tbmt-ch a.tbmt-ln{border-color:rgba(6,199,85,.5);background:rgba(6,199,85,.1);color:#d6ffe6}',
+    '.tbmt-trust .tbmt-ch a.tbmt-ln:before{content:"";width:8px;height:8px;border-radius:50%;background:#06c755}',
+    '.tbmt-trust .tbmt-wn{margin-top:12px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,160,90,.4);background:rgba(255,140,60,.08);color:#ffe2cc;font-size:12.5px}',
+    '.tbmt-pnote{margin:18px 0 6px;padding:16px 14px;border:1px solid rgba(217,181,106,.35);border-radius:18px;background:rgba(3,12,9,.6);text-align:center;font-family:"Bai Jamjuree",system-ui,sans-serif;color:#c9d6cf;font-size:13.5px;line-height:1.6}',
+    '.tbmt-pnote b{color:#f7e3a4;font-weight:600}',
+    '.tbmt-pnote a{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;height:42px;padding:0 20px;border-radius:999px;border:1px solid rgba(217,181,106,.6);color:#f7e3a4;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}',
+    '.tbmt-pnote a:before{content:"";width:8px;height:8px;border-radius:50%;background:#06c755}'
+  ].join('\n');
+  var s = d.createElement('style'); s.id = 'tbmt-css'; s.textContent = css; d.head.appendChild(s);
   /* page marker: the site is a single-page app, so follow route changes */
   var mark = function () {
     var p = location.pathname.replace(/\/+$/, '');
@@ -263,7 +313,38 @@
       }
     }
   };
-  var wnT = 0, wnQ = function () { if (wnT) return; wnT = setTimeout(function () { wnT = 0; try { wrapNames(); } catch (e) {} }, 120); };
+  /* two static information blocks the site owner asked for (text + links only; nothing is read from the page):
+     - official channels / 18+ / fake-site warning at the end of the login, register and home panels
+     - a note with a customer-service button under the promotion list */
+  var LN1 = 'https://lin.ee/6ywKBzZ', LN2 = 'https://lin.ee/9Eye7Hr';
+  var TRUST = '<div class="tbmt-age"><span class="tbmt-18">18+</span><span><span class="tbmt-nw">สำหรับผู้มีอายุ 18 ปีขึ้นไป</span> <span class="tbmt-nw">เล่นอย่างมีความรับผิดชอบ</span></span></div>' +
+    '<div class="tbmt-ot">ช่องทาง Official</div><div class="tbmt-ch"><a href="https://tronbet123.com/" target="_blank" rel="noopener">tronbet123.com</a>' +
+    '<a class="tbmt-ln" href="' + LN1 + '" target="_blank" rel="noopener">LINE @tronbet123</a><a class="tbmt-ln" href="' + LN2 + '" target="_blank" rel="noopener">LINE @trb123</a></div>' +
+    '<div class="tbmt-wn"><span class="tbmt-nw">ระวังเว็บไซต์และบัญชี LINE ปลอม</span> <span class="tbmt-nw">ทีมงานจะไม่ขอรหัสผ่านหรือรหัส PIN</span></div>';
+  var PNOTE = '<div><b>โบนัสแต่ละรายการมีเงื่อนไขของตัวเอง</b><br>กรุณาอ่าน "เงื่อนไขเพิ่มเติม" ให้ครบก่อนกดรับ</div><a href="' + LN1 + '" target="_blank" rel="noopener">สอบถามฝ่ายบริการลูกค้าทาง LINE</a>';
+  var put = function (cls, html, parent, after, before) {
+    var old = d.querySelector('.' + cls);
+    if (!parent) { if (old) old.remove(); return; }
+    if (old && old.parentNode === parent) return;
+    if (old) old.remove();
+    var e = d.createElement('div'); e.className = cls; e.innerHTML = html;
+    if (before && before.parentNode === parent) parent.insertBefore(e, before); else if (after && after.parentNode === parent) parent.insertBefore(e, after.nextSibling); else parent.appendChild(e);
+  };
+  var ensureExtras = function () {
+    if (window.name === 'tbchat') return;
+    var p = location.pathname.replace(/\/+$/, '') || '/';
+    var th = (p === '/' || p === '/login' || /^\/register/.test(p)) ? d.querySelector('.content-wrapper .liquid-glass-bg') : null;
+    var tf = null; if (th) for (var ti = th.children.length - 1; ti >= 0; ti--) if (/(^| )border-t( |$)/.test(th.children[ti].className || '')) { tf = th.children[ti]; break; }
+    put('tbmt-trust', TRUST, th, null, tf);
+    var pp = null, pa = null;
+    if (p === '/promotion') {
+      var fr = d.querySelector('.promotion-image-frame'), gs = d.querySelector('section.public-promotions');
+      if (fr && fr.parentNode && fr.parentNode.parentNode) { pa = fr.parentNode.parentNode; pp = pa.parentNode; }
+      else if (gs && gs.querySelector('article')) pp = gs;
+    }
+    put('tbmt-pnote', PNOTE, pp, pa);
+  };
+  var wnT = 0, wnQ = function () { if (wnT) return; wnT = setTimeout(function () { wnT = 0; try { wrapNames(); } catch (e) {} try { ensureExtras(); } catch (e) {} }, 120); };
   try { new MutationObserver(wnQ).observe(d.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   wnQ();
   /* live chat widget (requested by the site owner): load it once, unless the page already has it.
